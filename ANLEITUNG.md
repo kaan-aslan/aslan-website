@@ -30,7 +30,7 @@
 - Referenzen (umgesetzte Projekte) als eigenen Abschnitt.
 
 ## Objekte aktuell halten
-Die Objekte auf der Startseite sind eine feste Auswahl (Stand 15.12.2026). Es kommen nur Objekte auf die Seite, die über Kaan Aslan, Rion Shala oder Stefan Thiede inseriert sind. Wird ein Objekt verkauft oder kommt eines dazu,
+Die Objekte auf der Startseite sind eine feste Auswahl (Stand 15.12.2026). Es kommen nur Objekte aus dem eigenen Bestand der Firmengruppe auf die Seite. Wird ein Objekt verkauft oder kommt eines dazu,
 in `index.html` den jeweiligen Block `<a class="listing" ...> ... </a>` löschen bzw. kopieren und anpassen.
 Kauf-Objekte haben `data-t="kauf"`, Miet-Objekte `data-t="miete"`.
 Auch die Bewertungszahlen (4,6 / 9 Bewertungen / 100 %) bei Bedarf anpassen.
