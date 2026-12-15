@@ -282,7 +282,7 @@
     });
   });
   var f = document.getElementById('anfrage'), box = document.getElementById('form-status'), knopf = f.querySelector('button[type=submit]');
-  var ZIEL = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/149732727/f1b549ba-ae87-4881-a825-f65493731368';
+  var ZIEL = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/149732727/fe1ced1f-2e1d-4d7c-a050-db4e2a7aa4c3';
   function melde(t, art) { box.textContent = t; box.className = 'form-status ' + art; box.hidden = false; }
   function sende(felder) {
     return fetch(ZIEL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
