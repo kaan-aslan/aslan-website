@@ -1,0 +1,5 @@
+Objektfotos hier ablegen, benannt nach der ImmoScout24-Exposénummer:
+objekt-400004795.jpg, objekt-173058871.jpg, objekt-173058206.jpg, objekt-169172265.jpg,
+objekt-169647324.jpg, objekt-172217366.jpg, objekt-169170840.jpg, objekt-400005045.jpg,
+objekt-172998570.jpg, objekt-158704845.jpg
+Empfohlen: Querformat 4:3, ca. 1200 x 900 px, JPG.
