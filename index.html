@@ -122,7 +122,7 @@
         </div>
       </div>
 
-      <!-- Objekte: Bild jeweils als img/objekt-EXPOSENUMMER.jpg ablegen (z. B. img/objekt-400004795.jpg). Fehlt das Bild, erscheint automatisch eine neutrale Fläche. -->
+      <!-- Nur Objekte, die über Kaan Aslan, Rion Shala oder Stefan Thiede inseriert sind. Bild jeweils als img/objekt-EXPOSENUMMER.jpg ablegen (z. B. img/objekt-400004795.jpg). Fehlt das Bild, erscheint automatisch eine neutrale Fläche. -->
       <div class="listings">
         <a class="listing" data-t="kauf" href="https://www.immobilienscout24.de/expose/400004795" target="_blank" rel="noopener">
           <div class="ph"><span>Augsburg-Pfersee</span><img src="img/objekt-400004795.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
@@ -140,14 +140,6 @@
           <div class="ph"><span>Affing</span><img src="img/objekt-169172265.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
           <div class="body"><span class="tag">Kauf · Kapitalanlage</span><h3>3 Wohnungen und 3 Garagen – mit 5 Jahren Mietgarantie</h3><p class="meta">86444 Affing · 8 Zi. · 183 m²</p><p class="price">670.000 €</p></div>
         </a>
-        <a class="listing" data-t="kauf" href="https://www.immobilienscout24.de/expose/169647324" target="_blank" rel="noopener">
-          <div class="ph"><span>Gundelfingen</span><img src="img/objekt-169647324.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div class="body"><span class="tag">Kauf · Kapitalanlage</span><h3>Wohnung in historischem 7-Parteienhaus</h3><p class="meta">89423 Gundelfingen · 5,5 Zi. · 128 m²</p><p class="price">189.500 €</p></div>
-        </a>
-        <a class="listing" data-t="kauf" href="https://www.immobilienscout24.de/expose/172217366" target="_blank" rel="noopener">
-          <div class="ph"><span>Lauingen</span><img src="img/objekt-172217366.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div class="body"><span class="tag">Kauf · Kapitalanlage</span><h3>Sonnige 1-Zimmer-Wohnung als Kapitalanlage</h3><p class="meta">89415 Lauingen · 1 Zi. · 44 m²</p><p class="price">99.000 €</p></div>
-        </a>
         <a class="listing" data-t="kauf" href="https://www.immobilienscout24.de/expose/169170840" target="_blank" rel="noopener">
           <div class="ph"><span>Affing</span><img src="img/objekt-169170840.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
           <div class="body"><span class="tag">Kauf · Kapitalanlage</span><h3>1-Zimmer-Apartment mit Balkon und Garage – mit Mietgarantie</h3><p class="meta">86444 Affing · 1 Zi. · 34 m²</p><p class="price">135.000 €</p></div>
@@ -155,10 +147,6 @@
         <a class="listing" data-t="kauf" href="https://www.immobilienscout24.de/expose/400005045" target="_blank" rel="noopener">
           <div class="ph"><span>Augsburg</span><img src="img/objekt-400005045.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
           <div class="body"><span class="tag">Kauf</span><h3>Attraktive 2-Zimmer-Wohnung in gepflegtem Zustand</h3><p class="meta">86154 Augsburg · 2 Zi. · 55 m²</p><p class="price">169.000 €</p></div>
-        </a>
-        <a class="listing" data-t="miete" href="https://www.immobilienscout24.de/expose/172998570" target="_blank" rel="noopener">
-          <div class="ph"><span>Bobingen</span><img src="img/objekt-172998570.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div class="body"><span class="tag tag-blue">Miete</span><h3>2-Zimmer-Etagenwohnung</h3><p class="meta">86399 Bobingen · 2 Zi. · 52 m²</p><p class="price">1.050 € <small>Kaltmiete</small></p></div>
         </a>
         <a class="listing" data-t="miete" href="https://www.immobilienscout24.de/expose/158704845" target="_blank" rel="noopener">
           <div class="ph"><span>Ansbach</span><img src="img/objekt-158704845.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
@@ -229,7 +217,7 @@
         </dl>
       </div>
 
-      <form class="form" id="anfrage" action="mailto:info@aslan-group.com" method="post" novalidate>
+      <form class="form" id="anfrage" action="#" method="post" novalidate>
         <div class="form-status" id="form-status" role="status" hidden></div>
         <div class="row">
           <label>Vorname *<input name="vorname" required maxlength="80" autocomplete="given-name"></label>
@@ -255,7 +243,7 @@
           <input type="checkbox" name="datenschutz" value="ja" required>
           <span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Weitere Informationen in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
         </label>
-        <button class="btn btn-primary" type="submit">Anfrage per E-Mail senden</button>
+        <button class="btn btn-primary" type="submit">Anfrage senden</button>
       </form>
     </div>
   </section>
@@ -293,21 +281,35 @@
       document.querySelectorAll('.listing').forEach(function (l) { l.hidden = !(b.dataset.f === 'alle' || l.dataset.t === b.dataset.f); });
     });
   });
-  var f = document.getElementById('anfrage'), box = document.getElementById('form-status');
+  var f = document.getElementById('anfrage'), box = document.getElementById('form-status'), knopf = f.querySelector('button[type=submit]');
+  var ZIEL = 'https://api-eu1.hsforms.com/submissions/v3/integration/submit/149732727/f1b549ba-ae87-4881-a825-f65493731368';
   function melde(t, art) { box.textContent = t; box.className = 'form-status ' + art; box.hidden = false; }
+  function sende(felder) {
+    return fetch(ZIEL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: felder, context: { pageUri: location.href.split('#')[0], pageName: document.title } }) });
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var d = new FormData(f);
-    if (d.get('website')) { melde('Vielen Dank! Wir melden uns zeitnah.', 'ok'); return; }
-    var fehlt = null;
+    var d = new FormData(f), fehlt = null;
     f.querySelectorAll('[required]').forEach(function (el) {
       var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
       if (!ok && !fehlt) fehlt = el;
     });
     if (fehlt) { melde(fehlt.type === 'checkbox' ? 'Bitte bestätigen Sie die Einwilligung zur Datenverarbeitung.' : 'Bitte füllen Sie alle Pflichtfelder korrekt aus.', 'err'); fehlt.focus(); return; }
-    var text = 'Name: ' + d.get('vorname') + ' ' + d.get('nachname') + '\nE-Mail: ' + d.get('email') + '\nTelefon: ' + (d.get('telefon') || '-') + '\nAnliegen: ' + d.get('anliegen') + '\n\n' + (d.get('nachricht') || '');
-    location.href = 'mailto:info@aslan-group.com?subject=' + encodeURIComponent('Website-Anfrage: ' + d.get('anliegen')) + '&body=' + encodeURIComponent(text);
-    melde('Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Bitte senden Sie die E-Mail dort ab. Alternativ erreichen Sie uns unter 0821 4484190.', 'ok');
+    if (d.get('website')) { melde('Vielen Dank! Wir melden uns zeitnah.', 'ok'); return; } /* Spamfalle */
+    var text = '[Anfrage über aslan-group.com – Firmengruppe ASLAN]\nAnliegen: ' + d.get('anliegen') + '\n\n' + String(d.get('nachricht') || '').trim();
+    var felder = [['firstname', d.get('vorname')], ['lastname', d.get('nachname')], ['email', d.get('email')], ['phone', d.get('telefon')], ['nachricht', text]]
+      .map(function (x) { return { objectTypeId: '0-1', name: x[0], value: String(x[1] || '').trim() }; })
+      .filter(function (x) { return x.value !== ''; });
+    knopf.disabled = true; melde('Wird gesendet …', 'ok');
+    sende(felder.concat([{ objectTypeId: '0-1', name: 'saka_quelle', value: 'Website Firmengruppe ASLAN' }]))
+      .then(function (r) { return r.ok ? r : sende(felder); })
+      .then(function (r) {
+        if (!r.ok) throw new Error('Status ' + r.status);
+        f.reset(); melde('Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Wir melden uns zeitnah bei Ihnen.', 'ok');
+      })
+      .catch(function () { melde('Die Anfrage konnte leider nicht gesendet werden. Bitte schreiben Sie uns an info@aslan-group.com oder rufen Sie an: 0821 4484190.', 'err'); })
+      .then(function () { knopf.disabled = false; });
   });
 })();
 </script>
